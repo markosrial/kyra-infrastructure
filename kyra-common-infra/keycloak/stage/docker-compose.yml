@@ -1,0 +1,48 @@
+version: '3'
+
+services:
+  keycloak_web_stage:
+    image: quay.io/keycloak/keycloak:26.1.4
+    container_name: keycloak-web-stage
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://keycloak_db_stage:5432/keycloak
+      KC_DB_USERNAME: ${KC_DB_USERNAME}
+      KC_DB_PASSWORD: ${KC_DB_PASSWORD}
+      KC_HOSTNAME: keycloak-stage.blser901.home.lab
+      KC_HOSTNAME_PORT: 8080
+      KC_HOSTNAME_STRICT: false
+      KC_HOSTNAME_STRICT_HTTPS: false
+      KC_HTTP_RELATIVE_PATH: /
+      KC_PROXY: edge
+      KC_PROXY_ADDRESS_FORWARDING: true
+      KC_PROXY_HEADERS: "xforwarded"
+      KC_HTTP_ENABLED: true
+      KEYCLOAK_ADMIN: ${KC_ADMIN_USERNAME}
+      KEYCLOAK_ADMIN_PASSWORD: ${KC_ADMIN_PASSWORD}
+    command: start
+    depends_on:
+      - keycloak_db_stage
+    networks:
+      - keycloak-net-stage
+    ports:
+      - 9010:8080
+
+  keycloak_db_stage:
+    image: postgres:16
+    container_name: keycloak-db-stage
+    environment:
+      POSTGRES_DB: keycloak
+      POSTGRES_USER: ${KC_PG_USERNAME}
+      POSTGRES_PASSWORD: ${KC_PG_PASSWORD}
+    volumes:
+      - postgres_data_stage:/var/lib/postgresql/data
+    networks:
+      - keycloak-net-stage
+
+volumes:
+  postgres_data_stage:
+    driver: local
+
+networks:
+  keycloak-net-stage:
