@@ -1,0 +1,10 @@
+version: '3'
+
+services:
+  changeme:
+    image: changeme
+    container_name: changeme
+    environment:
+      - changeme=changeme
+    ports:
+      - "0:0"

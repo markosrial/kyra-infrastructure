@@ -1,0 +1,35 @@
+version: '3'
+
+services:
+  elasticseach_db_prod:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.6.0
+    container_name: elasticsearch-db-prod
+    environment:
+      - discovery.type=single-node
+      - cluster.name=kyra-prod-cluster
+      - node.name=kyra-prod-n1
+      - xpack.security.enabled=true
+      - ES_JAVA_OPTS=-Xms512m -Xmx512m
+      - ELASTIC_PASSWORD=${ELASTIC_PASSWORD}
+    volumes:
+      - es_data_prod:/usr/share/elasticsearch/data
+    ports:
+      - "9203:9200"
+      - "9303:9300"
+
+  kibana_ui_prod:
+    image: docker.elastic.co/kibana/kibana:8.6.0
+    container_name: kibana-ui-prod
+    environment:
+      - xpack.security.enabled=true
+      - ELASTICSEARCH_HOSTS=http://elasticseach_db_prod:9200
+      - ELASTICSEARCH_USERNAME=${KIBANA_USER}
+      - ELASTICSEARCH_PASSWORD=${KIBANA_PASSWORD}
+    ports:
+      - "5604:5601"
+    depends_on:
+      - elasticseach_db_prod
+
+volumes:
+  es_data_prod:
+    driver: local
