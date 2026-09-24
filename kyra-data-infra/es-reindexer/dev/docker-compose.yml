@@ -1,0 +1,17 @@
+version: '3'
+
+services:
+
+  trackers_ext_reindex:
+    image: markosrial/kyra-es-reindexer:1.0
+    container_name: kyra-trackers-reindexer
+    restart: "no"
+
+    environment:
+      ELASTIC_HOST: ${ELASTIC_HOST:-http://elasticsearch_db:9200}
+      ELASTIC_USER: ${ELASTIC_USER:-elastic}
+      ELASTIC_PASSWORD: ${ELASTIC_PASSWORD:-admin}
+      CATALOG_ENRICH_POLICY: ${CATALOG_ENRICH_POLICY:-catalog_policy}
+      SOURCE_INDEX: ${SOURCE_INDEX:-trackers}
+      DEST_INDEX: ${DEST_INDEX:-book_trackers_extended}
+      TRACKERS_INGEST_PIPELINE: ${TRACKERS_INGEST_PIPELINE:-book_trackers_ext_ingest}

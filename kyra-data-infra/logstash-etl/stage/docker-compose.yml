@@ -1,0 +1,22 @@
+version: '3'
+
+services:
+
+  kyra_etl_stage:
+    image: markosrial/kyra-etl-pipelines:1.0
+    container_name: kyra-etl-stage
+    environment:
+      ELASTIC_HOST: ${ELASTIC_HOST}
+      ELASTIC_USER: ${ELASTIC_USER}
+      ELASTIC_PASSWORD: ${ELASTIC_PASSWORD}
+      POSTGRES_HOST: ${POSTGRES_HOST}
+      POSTGRES_PORT: ${POSTGRES_PORT}
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      TRACKER_SCHEDULE: ${TRACKER_SCHEDULE}
+    volumes:
+      - logstash_stage:/usr/share/logstash/state
+
+volumes:
+  logstash_stage:

@@ -1,0 +1,19 @@
+version: '3'
+
+services:
+  postgres_db_prod:
+    image: postgres:16
+    container_name: postgres-db-prod
+    #    restart: unless-stopped
+    environment:
+      POSTGRES_DB: kyra
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data_prod:/var/lib/postgresql/data
+
+volumes:
+  postgres_data_prod:
+    driver: local
